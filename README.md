@@ -22,7 +22,7 @@ You need Node.js 18 or newer.
 
 ```bash
 npm install
-npm run dev      # open http://127.0.0.1:5173
+npm run dev     
 ```
 
 Other commands:
@@ -32,9 +32,6 @@ npm run build    # make the production files in dist/
 npm run preview  # serve the built files locally
 ```
 
-## Where to change content
-
-Open `src/data/site.js`. Every section reads from this file.
 
 | Export | Controls |
 |---|---|
@@ -53,14 +50,7 @@ Open `src/data/site.js`. Every section reads from this file.
 
 The section order is set in `src/App.jsx`. The section numbers (01, 02, ...) are written in each component, so update them if you move or add a section.
 
-## Images and the resume
 
-- Put the resume PDF in `public/` with the name used by `profile.resume`. It is currently `Tammineni_Saritha_Resume.pdf`.
-- Certificate and project images sit in `src/assets/` as `.webp` files and are imported at the top of `site.js`.
-
-## Contact form
-
-The form sends nothing by itself. To receive messages by email, create a form endpoint (for example Formspree or Web3Forms) and paste it into `contact.endpoint` in `site.js`. If the field is empty, the form opens the visitor's email app with the message ready to send.
 
 ## Colours and fonts
 
@@ -70,13 +60,6 @@ Colours, fonts and keyframe animations are set in `tailwind.config.js`. The main
 - Accent red: `#FF3B30`, soft red `#FF8A80`
 - Text greys: the neutral `slate` ramp
 
-## Motion and performance
-
-- The 3D scene is limited to about 30 frames per second and pauses when it is off screen. The pixel ratio is capped.
-- If the device renders slowly, the scene is replaced by a still glow. No 3D is drawn in that case.
-- Scroll position is read once per animation frame, not on every scroll event.
-- Section reveals use CSS transitions.
-- The site follows the `prefers-reduced-motion` setting and turns the extra motion off.
 
 ## Accessibility
 
@@ -107,6 +90,3 @@ src/
                           Counter, TypingText, CursorGlow
 ```
 
-## Build note
-
-The build prints a warning about a chunk larger than 500 kB. This is the `three` chunk, which holds the 3D library. The build still passes.
